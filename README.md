@@ -4,18 +4,19 @@
 
 ## Why I built this
 
-Headline misinformation rarely lies outright. It *frames*: a statistic without
-a denominator, a dramatic adjective on a true event, a claim no one could ever
-check. Existing fact-checkers ask "is this true?" — but most misleading
-headlines are built from true facts arranged to steer you.
+Headlines rarely lie outright. Instead they *frame*: they pick dramatic words
+for a true event, show you a scary number while hiding the context that makes
+it normal, or make a claim so vague that nobody could ever check it. Most
+misleading headlines aren't built from lies — they're built from true facts,
+arranged to push you toward a conclusion.
 
-So I asked a different question: **not "is this headline true?", but "what is
-this headline trying to do to me?"**
+So instead of asking "is this headline true?", Duped. asks a different
+question: **"what is this headline trying to do to me?"**
 
-Duped. is my attempt to answer it. It's a local AI tool that classifies news
-headlines by the *intent of the writing* — and explains its reasoning in plain
-language. Everything runs on my laptop: no API keys, no cloud, no data leaving
-the machine.
+Duped. is a local AI tool that reads a headline and labels what the writing
+is *doing* — informing, exaggerating, steering, or making empty claims — then
+explains its reasoning in plain language. Everything runs on my laptop: no
+accounts, no cloud, nothing you type ever leaves your machine.
 
 ## How it works
 
