@@ -83,18 +83,17 @@ results.
 
 ### The benchmark
 
-`benchmark.csv` contains 10 real news headlines, selected by [FILL IN: how
-you chose them — e.g. "browsing mainstream and tabloid news sites over one
-week and saving headlines that varied in tone"]. No headlines were written by
-me.
+`benchmark.csv` contains 10 real news headlines. I selected them by browsing
+mainstream and tabloid news sites over one week and saving headlines that
+varied in tone — straight reporting, opinion-led framing, and clickbait. No
+headlines were written by me.
 
 ### Labelling procedure
 
 - **Single coder (me).** Each headline was labelled once, using the written
   definitions below as the guide.
-- I labelled the headlines [FILL IN: when relative to running the model —
-  e.g. "before running the model, so my labels could not be influenced by
-  its output"].
+- I labelled the headlines **before running the model on them**, so my labels
+  could not be influenced by its output.
 - **Known label ambiguity.** Some headlines were genuinely borderline. I kept
   my original labels rather than adjusting them after seeing model output,
   and flag them here as coder uncertainty rather than hiding it.
@@ -196,9 +195,10 @@ pip install streamlit ollama trafilatura
 
 # 3. Run
 streamlit run misinfo_app.py
+```
 
 | File | What it is |
-| --- | --- |
+|---|---|
 | `misinfo_app.py` | **The main tool.** A Streamlit web app: paste a headline (and optionally an article URL), get a framing assessment, plain-language reasoning, and a neutral rewrite. Runs entirely locally. |
 | `headlines.py` | The original terminal version — an interactive headline checker in the command line. Kept as the project's starting point. |
 | `misinfo_batch.py` | Batch mode: reads headlines from `sample.csv` and writes the model's full assessment for each one to `results.csv`. |
@@ -208,3 +208,8 @@ streamlit run misinfo_app.py
 | `results_round1.csv` | Round 1 output: the baseline prompt, scoring **60–70%** agreement across two runs — the shipped configuration. |
 | `results_round2.csv` | Round 2 output: explicit rules for label boundaries, agreement **fell to 50%**. Kept as a documented negative result. |
 | `results_round3.csv` | Round 3 output: few-shot worked examples fixed the target case but over-generalised — **60%**. The baseline prompt stayed. |
+
+## Disclaimer
+
+Duped. generates an AI-assisted reading of a headline's framing. It is not an
+independent fact-check and does not verify claims against multiple sources.
