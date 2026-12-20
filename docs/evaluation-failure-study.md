@@ -1,6 +1,12 @@
 # Why Duped. disagrees with me: a short study of evaluation failure
 
-**Status: miss-coding complete; blind re-label pending (protocol in §5).**
+**Status: miss-coding complete; blind re-label scheduled this week (protocol
+in §5); benchmark expansion plan in §7.**
+
+> **Read this as a pilot.** Ten benchmark items and 13 miss-events are enough
+> to *generate* hypotheses about why Duped. fails, not to *confirm* them.
+> Every proportion below is indicative only; §7 defines the 40–60-item
+> expansion that would turn each claim into a measurable one.
 
 The README reports 60–70% agreement between Duped. and my hand labels. This
 document asks the more useful question: *what is happening inside the
@@ -45,10 +51,12 @@ Each miss-event was assigned a primary cause from four categories:
 | 6 | 7 interiors trends big in 2027 | LA | LA / LA / SENS | 1 | FRAMING-READ | LABEL-DRIFT? |
 | 7 | Forecast warns of storms after tornado outbreak | LA | LA / PM / LA | 1 | FRAMING-READ | — |
 
-Distribution over 13 miss-events: **MISSING-CONTEXT 6 (46%), FRAMING-READ 5
-(38%), BOUNDARY 2 (15%)** (primary codes; BOUNDARY overlaps with FRAMING-READ
-in items 3 and 5). LABEL-DRIFT is a flagged possibility on one item, not a
-confirmed code.
+Distribution over 13 miss-events: **MISSING-CONTEXT 6, FRAMING-READ 5,
+BOUNDARY 2** (primary codes; BOUNDARY overlaps with FRAMING-READ in items 3
+and 5). LABEL-DRIFT is a flagged possibility on one item, not a confirmed
+code. On 13 events the split between the top two causes (6 vs 5) is one
+headline away from a tie — read the ordering as a hypothesis to test on the
+expanded benchmark, not a measured result.
 
 ### What the codes mean in practice
 
@@ -75,8 +83,11 @@ as fabricated — which straddles "steering belief" (PM) and "attention bait"
 (SENS). These items sit on the taxonomy's weakest seam, consistent with
 README finding 2.
 
-## 3. Clustering
+## 3. Clustering (pilot-scale signals)
 
+Each pattern below held for every item in this pilot, but n=10 means a single
+new item could flatten any of them. Treat them as claims the expanded
+benchmark must falsify.
 **By label.** All three POTENTIALLY MISLEADING items account for 7 of 13
 miss-events; PM recall was 1/3 in r1 and r2, 2/3 in r3. Every persistent miss
 (≥2 rounds) is a PM or SENS item. The two labels describing *communicative
@@ -133,17 +144,31 @@ the course of this analysis, so I cannot contribute a blind second coding
 myself. The packet is built so the re-label can be done by the author, or by a
 fresh human coder who has not seen the key.
 
-## 6. What this changes
+## 6. What this would change (if the expansion confirms it)
 
-- **Stop reading the score as one number.** 50–60% decomposes into a
-  context-availability ceiling (~46% of misses), genuine framing disagreements
-  (~38%), and boundary noise (~15%). Only the middle bucket is a model-quality
-  signal; the first is a benchmark-design signal.
+- **Stop reading the score as one number.** The 50–60% range decomposes into
+  a context-availability ceiling (6 of 13 misses), genuine framing
+  disagreements (5 of 13), and boundary noise (2 of 13). Only the middle
+  bucket is a model-quality signal; the first is a benchmark-design signal.
 - **The benchmark's PM items test the wrong thing as built.** If the construct
   is "detects framing-by-selection," the case format must include the article
   text — otherwise those rows measure nothing but the model's prior about
-  award stories and feel-good features.
+  award stories and feel-good features. §7 makes article text mandatory for
+  PM items in the expanded benchmark.
 - **Repeat runs are mandatory at this instability level.** Single-run agreement
   on n=10 with 4/10 items flipping is reporting noise.
 - **Fix the two infrastructure bugs before any further rounds** (archive run
   metadata; batch input ≠ output file).
+
+None of these are safe to act on until (a) the blind re-label tests my labels
+(§5) and (b) the benchmark reaches 40–60 items (§7). Until then this document
+is a pilot report, not a set of findings.
+
+## 7. Benchmark expansion plan
+
+Full plan in `docs/benchmark-expansion-plan.md`. Headline targets: **40–60
+items**, stratified across all five labels (MISSING CONTEXT and UNSUPPORTED
+currently have zero rows), with **article text mandatory for every
+POTENTIALLY MISLEADING item** so framing-by-selection becomes detectable in
+principle. `data/benchmark_v2_template.csv` is the intake schema; labels are
+added only via the blind protocol in §5.
