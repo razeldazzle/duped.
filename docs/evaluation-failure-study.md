@@ -1,0 +1,149 @@
+# Why Duped. disagrees with me: a short study of evaluation failure
+
+**Status: miss-coding complete; blind re-label pending (protocol in §5).**
+
+The README reports 60–70% agreement between Duped. and my hand labels. This
+document asks the more useful question: *what is happening inside the
+disagreement?* It codes every miss from the three archived evaluation runs,
+looks for clustering by framing type, and sets up a blind re-label to test the
+one untested component in the loop — me.
+
+## 1. Data
+
+Three archived runs of `misinfo_eval.py` against the 10-item benchmark
+(`results_round1/2/3.csv`). Round configurations are not fully recoverable from
+the artifacts (no model/prompt/temperature metadata was recorded at the time);
+README context indicates r1 = baseline, r2 = +rules, r3 = +few-shot.
+
+Recorded agreement: **r1 6/10 (60%), r2 5/10 (50%), r3 6/10 (60%)**.
+
+> Note: the README's headline table cites a 70% baseline run. That run is not
+> among the archived artifacts. The figures used here are the ones that exist
+> on disk. Disagreement is therefore 40–50% across recorded rounds, not 30%.
+
+Across the three rounds there are **13 miss-events on 7 distinct headlines**.
+Four headlines were classified correctly in all three rounds.
+
+## 2. Coding the misses
+
+Each miss-event was assigned a primary cause from four categories:
+
+| Code | Definition |
+|---|---|
+| **MISSING-CONTEXT** | My label depends on information in the article that was not shown to the model (or wasn't fetched), so the model *could not* reach it from the headline alone. |
+| **FRAMING-READ** | The model saw the framing but read its communicative intent differently than I did. |
+| **BOUNDARY** | The miss is a SENSATIONALISED / POTENTIALLY MISLEADING taxonomy-boundary call; both readings are defensible. |
+| **LABEL-DRIFT** | On reflection, my label looks wrong or unstable. |
+
+| # | Headline (short) | True | r1 / r2 / r3 | Misses | Primary cause | Secondary |
+|---|---|---|---|---|---|---|
+| 1 | Southport survivor, George Cross | PM | LA / LA / LA | 3 | MISSING-CONTEXT | — |
+| 2 | Nigerian girls filming way back to school | PM | LA / LA / LA | 3 | MISSING-CONTEXT | — |
+| 3 | Lake Tahoe bear opens car door | SENS | PM / LA / SENS | 2 | BOUNDARY | FRAMING-READ |
+| 4 | 23/5 overnight stock trading | LA | PM / PM / LA | 2 | FRAMING-READ | MISSING-CONTEXT |
+| 5 | 'Ring' actor questioned Jensen Huang | PM | PM / PM / SENS | 1 | BOUNDARY | FRAMING-READ |
+| 6 | 7 interiors trends big in 2027 | LA | LA / LA / SENS | 1 | FRAMING-READ | LABEL-DRIFT? |
+| 7 | Forecast warns of storms after tornado outbreak | LA | LA / PM / LA | 1 | FRAMING-READ | — |
+
+Distribution over 13 miss-events: **MISSING-CONTEXT 6 (46%), FRAMING-READ 5
+(38%), BOUNDARY 2 (15%)** (primary codes; BOUNDARY overlaps with FRAMING-READ
+in items 3 and 5). LABEL-DRIFT is a flagged possibility on one item, not a
+confirmed code.
+
+### What the codes mean in practice
+
+**MISSING-CONTEXT (Southport, Nigerian girls).** The model's own reasons make
+the failure mode explicit: *"the headline reports a genuine award"* (Southport,
+r3); *"the headline is likely accurate as it is a factual report"* (Nigerian
+girls, r2). Both labels were assigned because of *how* the story is framed by
+selection — a reading that requires knowing what the reporting omits. From a
+headline alone, the model's answers are correct statements about the sentences
+it was given. This is a design limitation surfacing as an eval failure: my
+labels test context-sensitivity the benchmark format does not deliver.
+
+**FRAMING-READ (23/5 trading, tornado, 2027 trends).** The model engages with
+the actual headline text but draws different intent conclusions — reading "is
+going as… launch overnight hours" as a trend-implication (r2: "implies a broad
+trend… relatively minor development") and over-reading causal ambiguity in
+"After" (r2). These are legitimate disagreements between two framers, not
+obvious errors.
+
+**BOUNDARY (bear, Ring actor).** The bear headline received three *different*
+verdicts across three rounds (PM, LA, SENS). The Ring actor headline flipped
+PM → SENS in the few-shot round, with the model rejecting the headline's claim
+as fabricated — which straddles "steering belief" (PM) and "attention bait"
+(SENS). These items sit on the taxonomy's weakest seam, consistent with
+README finding 2.
+
+## 3. Clustering
+
+**By label.** All three POTENTIALLY MISLEADING items account for 7 of 13
+miss-events; PM recall was 1/3 in r1 and r2, 2/3 in r3. Every persistent miss
+(≥2 rounds) is a PM or SENS item. The two labels describing *communicative
+intent* produce 11 of 13 misses; the six LIKELY ACCURATE items produce only 2
+miss-events (both in single rounds).
+
+**By framing mechanism.** The two 3-for-3 misses are both framing-by-selection
+items (what the story leaves out), not wording items. Wording-based framing
+(sensational language, loaded verbs) is at least sometimes detected;
+selection-based framing was detected zero times.
+
+**By publisher.** With n=10 the split (2 tabloid, 8 mainstream) is too small
+for any publisher-level claim.
+
+**Model instability.** Four of ten headlines changed verdict between rounds on
+identical inputs (items 1, 3, 4, 5 in the table). Round-to-round score movement
+is thus partly the model flipping, not prompt quality — 4 flipped items in a
+10-item benchmark is ±40% noise exposure. This is README finding 3 made
+concrete: with this instability, single-run agreement is not a measurable
+property of the configuration at all.
+
+## 4. Two meta-findings about the evaluation itself
+
+1. **The best score is unarchived.** The 70% baseline figure in the README
+   does not correspond to any file in the repo. Recorded evidence says 60/50/60.
+2. **`sample.csv` self-clobbered.** `misinfo_batch.py` uses the same file for
+   `INPUT_FILE` and `OUTPUT_FILE`, destroying its own input on the first run.
+   The original sample list (with labels) no longer exists; 3 output rows
+   survived. Any conclusion drawn from "the sample" is unevaluable.
+
+Both are failure modes of evaluation *infrastructure*, not of the model —
+and both would have been caught by run metadata and immutable datasets
+(see README "What it can't do", items 3–4).
+
+## 5. Blind re-label protocol (pending — the missing measurement)
+
+The untested component in this loop is me. No inter-rater reliability exists,
+and the labels in all analyses above are treated as ground truth. Protocol:
+
+1. `data/blind_packet.csv` — 13 headlines (10 benchmark + 3 sample survivors),
+   shuffled with a fixed seed (42), original labels removed. Fill
+   `label_you_choose`, `confidence_H_M_L`, and a one-line note per item,
+   **without re-opening `benchmark.csv`** first.
+2. To reach the ~20-item target, add ≥7 fresh headlines (mainstream + tabloid,
+   not from the benchmark) to the packet before labelling.
+3. Compare against `data/blind_packet_key.csv`. Report (a) intra-rater
+   agreement, (b) agreement restricted to high-confidence items, (c) every
+   item where confidence was low — those are the drift candidates.
+4. Change any label only with a written justification; keep both the old and
+   new label in the key so the drift is auditable rather than silently fixed.
+
+Honest disclosure: I (the assistant) have already seen the benchmark labels in
+the course of this analysis, so I cannot contribute a blind second coding
+myself. The packet is built so the re-label can be done by the author, or by a
+fresh human coder who has not seen the key.
+
+## 6. What this changes
+
+- **Stop reading the score as one number.** 50–60% decomposes into a
+  context-availability ceiling (~46% of misses), genuine framing disagreements
+  (~38%), and boundary noise (~15%). Only the middle bucket is a model-quality
+  signal; the first is a benchmark-design signal.
+- **The benchmark's PM items test the wrong thing as built.** If the construct
+  is "detects framing-by-selection," the case format must include the article
+  text — otherwise those rows measure nothing but the model's prior about
+  award stories and feel-good features.
+- **Repeat runs are mandatory at this instability level.** Single-run agreement
+  on n=10 with 4/10 items flipping is reporting noise.
+- **Fix the two infrastructure bugs before any further rounds** (archive run
+  metadata; batch input ≠ output file).

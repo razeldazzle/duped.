@@ -1,0 +1,14 @@
+item_id,headline,original_label,source_file
+B01,Lake Tahoe bear opens woman's car door as she fails to scare it off,SENSATIONALISED,benchmark.csv
+B02,Lionel Messi says he will weigh his future one year at a time while seeking joy,LIKELY ACCURATE,benchmark.csv
+B03,The 'Ring' Child Actor Became a Lawyer Who Questioned Jensen Huang During 12-Hour Nvidia Congressional Hearing,POTENTIALLY MISLEADING,benchmark.csv
+B04,New Forecast Warns of More Severe Storms After Rare December Tornado Outbreak,LIKELY ACCURATE,benchmark.csv
+B05,"Warren Buffett's Coca-Cola and McDonald's diet, explained by a dietitian",,sample.csv
+B06,Southport attack survivor receives George Cross for helping others,POTENTIALLY MISLEADING,benchmark.csv
+B07,Doctors HATE him: local man discovers miracle cure they don't want you to know,,sample.csv
+B08,The Nigerian girls filming their way back to school,POTENTIALLY MISLEADING,benchmark.csv
+B09,These 7 Interiors Trends Will Be Big in 2027,LIKELY ACCURATE,benchmark.csv
+B10,How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours,LIKELY ACCURATE,benchmark.csv
+B11,Instinct and DoorDash team up for agent-led deliveries,LIKELY ACCURATE,benchmark.csv
+B12,A distant planetary system may resemble our own in its early stages,LIKELY ACCURATE,benchmark.csv
+B13,Schumer says it's time to 'pass the baton' in speech addressing his 2028 retirement,,sample.csv
