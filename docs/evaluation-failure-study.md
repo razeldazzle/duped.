@@ -1,7 +1,7 @@
 # Why Duped. disagrees with me: a short study of evaluation failure
 
-**Status: miss-coding complete; blind re-label scheduled this week (protocol
-in §5); benchmark expansion plan in §7.**
+**Status: miss-coding complete; blind re-label complete (results in §5.1,
+Dec 2026); benchmark expansion plan in §7, 10/40+ rows labelled.**
 
 > **Read this as a pilot.** Ten benchmark items and 13 miss-events are enough
 > to *generate* hypotheses about why Duped. fails, not to *confirm* them.
@@ -122,7 +122,7 @@ Both are failure modes of evaluation *infrastructure*, not of the model —
 and both would have been caught by run metadata and immutable datasets
 (see README "What it can't do", items 3–4).
 
-## 5. Blind re-label protocol (pending — the missing measurement)
+## 5. Blind re-label: protocol and results
 
 The untested component in this loop is me. No inter-rater reliability exists,
 and the labels in all analyses above are treated as ground truth. Protocol:
@@ -144,6 +144,61 @@ the course of this analysis, so I cannot contribute a blind second coding
 myself. The packet is built so the re-label can be done by the author, or by a
 fresh human coder who has not seen the key.
 
+### 5.1 Results (December 2026)
+
+The author completed the 20-item packet blind. Two formatting slips (labels
+entered one column over, one lowercase confidence value) were normalized into
+`data/blind_packet_filled.csv` without altering any choice. Original labels
+were consulted only afterwards.
+
+**Intra-rater agreement on the 10 testable rows: 5/10 (50%). Exact 95% CI:
+19–81% — the point estimate is unstable by construction; the flip structure
+below is the informative part.**
+
+| Item | Original → Blind | Confidence |
+|---|---|---|
+| Southport George Cross | PM → LA | **H** |
+| 'Ring' actor / Jensen Huang | PM → LA | **H** |
+| Nigerian girls | PM → LA | **H** |
+| Distant planetary system | LA → PM | L |
+| Lake Tahoe bear | SENS → PM | L |
+
+Findings:
+
+1. **The flips are not the uncertain rows.** Agreement was 3/6 on
+   high-confidence rows vs 2/4 on low-confidence rows. Three of five flips
+   were made *with high confidence* — genuine label revision, not hesitation.
+2. **Four of five flips move toward LIKELY ACCURATE**, and all three
+   high-confidence flips are the pilot's framing-by-selection items (§2,
+   MISSING-CONTEXT cluster) — labels whose original coding depended on
+   article context that was not in the packet.
+3. **On Southport and the Nigerian girls, the blind label now matches the
+   model's verdict in all three archived rounds.** Those persistent
+   "misses" were label artifacts, not model failures. The pilot's largest
+   miss cluster was measuring the stability of the coder's context-dependent
+   memory, not the model's framing detection.
+4. **Reconstructed scores.** Against the blind-revised labels, the archived
+   rounds read **7/10, 5/10, 6/10** (vs 6/5/6 against the originals). That
+   the revised-label score for round 1 lands exactly on the unarchived
+   "70%" README figure is coincidence-grade evidence, but it raises a live
+   hypothesis: the original runs may have been scored against labels closer
+   to today's blind labels than to the archived `benchmark.csv`. This cannot
+   be verified retroactively — which is the run-metadata lesson of §4 again.
+5. **Ten new benchmark rows.** The 7 fresh headlines + 3 sample survivors are
+   now labelled with confidence ratings and entered in
+   `data/benchmark_v2_template.csv` (n01–n10): 8 LA, 1 PM, 1 SENS.
+   Distribution gaps persist: **zero MISSING CONTEXT and zero UNSUPPORTED
+   labels across all 20 items** — those categories remain unmeasured and the
+   §7 targets stand. The model has not been run on n01–n10; labels are now
+   frozen, so that run is the first clean v2 measurement.
+6. **What this pass does not show:** that the coder is unreliable. It shows
+   that *headline-only labels are not reproducible ground truth* — whether
+   because the originals were coded with article context unavailable in the
+   packet, or through drift over time, cannot be distinguished here. Both
+   explanations argue for the same fixes: article text attached to every
+   context-dependent item (§7), and a second coder or scheduled re-label as
+   a permanent reliability check.
+
 ## 6. What this would change (if the expansion confirms it)
 
 - **Stop reading the score as one number.** The 50–60% range decomposes into
@@ -160,9 +215,11 @@ fresh human coder who has not seen the key.
 - **Fix the two infrastructure bugs before any further rounds** (archive run
   metadata; batch input ≠ output file).
 
-None of these are safe to act on until (a) the blind re-label tests my labels
-(§5) and (b) the benchmark reaches 40–60 items (§7). Until then this document
-is a pilot report, not a set of findings.
+None of these are safe to act on until the benchmark reaches 40–60 items
+(§7). The blind re-label (§5.1) is done, and it *strengthens* the first
+bullet: the labels driving the context-availability cluster were themselves
+not reproducible headline-only. Until then this document is a pilot report,
+not a set of findings.
 
 ## 7. Benchmark expansion plan
 

@@ -97,7 +97,10 @@ results.
   alone — by design, it says so explicitly in its output.
 - **Single human coder.** The benchmark labels are my judgement alone; no
   inter-rater reliability, and I've flagged two rows where my own labelling
-  drifted.
+  drifted. A December 2026 blind re-label (`docs/evaluation-failure-study.md`
+  §5) measured 50% intra-rater agreement on headline-only re-labelling and
+  revised three labels — headline-only labels are not reproducible ground
+  truth, which is why benchmark v2 attaches article text.
 - **Small benchmark** (10 items), with possible training-data contamination
   and run-to-run output variance (see finding 3 above).
 - **Two categories never measured** — MISSING CONTEXT and UNSUPPORTED have no
