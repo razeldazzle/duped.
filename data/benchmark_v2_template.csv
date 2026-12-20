@@ -1,11 +1,11 @@
 id,headline,publisher,industry,url,article_fetched,true_label,confidence_H_M_L,labelled_date,note
-n01,,,,,,,,,
-n02,,,,,,,,,
-n03,,,,,,,,,
-n04,,,,,,,,,
-n05,,,,,,,,,
-n06,,,,,,,,,
-n07,,,,,,,,,
+n01,Congress Gives Final Approval to Landmark College Sports Bill,The New York Times,Politics,https://www.nytimes.com/2026/12/20/us/politics/college-sports-act-passes-senate.html,pending,,,,
+n02,Australia’s Summer of Cyber-Attacks: Why There May Be No End in Sight for the “Hackpocalypse”,The Guardian,Cybersecurity & Tech,https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse,pending,,,,
+n03,NASA Reveals Stunning First Images from Its Revolutionary Roman Space Telescope,ScienceDaily,Space & Astronomy,https://www.sciencedaily.com/news/top/technology/,pending,,,,"URL is a category page, not the article — replace with the real article URL before harness use"
+n04,Bills Outlast Bears in a Thriller Behind Four TD Passes from Josh Allen,The Athletic,Sports,https://www.nytimes.com/athletic/live-blogs/bears-vs-bills-live-score-updates-nfl-saturday-result/ROVEUdDlWnW3/,pending,,,,
+n05,One Killed and Seven Injured After Russia Hits Central Ukraine with Ballistic Missiles and Jet-Powered Drones,Euronews,World News,https://www.euronews.com/video/2026/12/20/latest-news-bulletin-december-20th-2026-morning,pending,,,,source is a video bulletin — trafilatura cannot extract; swap for a text article or label headline-only
+n06,Kansai Business Leader Delegation to Visit China from Dec. 20,The Asahi Shimbun,Business & Trade,https://www.asahi.com/ajw/articles/17145147,pending,,,,
+n07,The FDA Has Approved the First Multicancer Detection Blood Test,Science News,Health & Medicine,https://www.sciencenews.org/sn-magazine/december-2026,pending,,,,URL is a magazine index page — replace with the actual article URL before harness use
 n08,,,,,,,,,
 n09,,,,,,,,,
 n10,,,,,,,,,
