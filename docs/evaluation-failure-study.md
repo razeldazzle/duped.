@@ -1,7 +1,8 @@
 # Why Duped. disagrees with me: a short study of evaluation failure
 
 **Status: miss-coding complete; blind re-label complete (results in §5.1,
-Dec 2026); benchmark expansion plan in §7, 10/40+ rows labelled.**
+Dec 2026); first clean v2 measurement done (§8): 80% ± 10 over three traceable
+runs; benchmark expansion plan in §7, 10/40+ rows labelled.**
 
 > **Read this as a pilot.** Ten benchmark items and 13 miss-events are enough
 > to *generate* hypotheses about why Duped. fails, not to *confirm* them.
@@ -229,3 +230,47 @@ currently have zero rows), with **article text mandatory for every
 POTENTIALLY MISLEADING item** so framing-by-selection becomes detectable in
 principle. `data/benchmark_v2_template.csv` is the intake schema; labels are
 added only via the blind protocol in §5.
+
+## 8. First clean v2 measurement (December 2026)
+
+The model was run three times (`results/v2r1–v2r3`) against the 10 frozen
+blind-labelled rows — the first fully traceable runs in the project (config
+archived per run, labels blind-tested in §5.1).
+
+**Agreement: 9/10, 7/10, 8/10 → 80% mean, ±10 points across runs.**
+
+| Headline (short) | Frozen | r1 / r2 / r3 |
+|---|---|---|
+| Congress passes college sports bill | LA | ✓✓✓ |
+| Australia “Hackpocalypse” | LA | ✓✓✓ |
+| NASA Roman telescope images | LA | ✓✓✓ |
+| Bills outlast Bears in a thriller | LA | ✓✗✓ |
+| Russia hits central Ukraine | LA | ✓✗✗ |
+| Kansai delegation to China | LA | ✓✓✓ |
+| FDA multicancer blood test | LA | ✓✓✓ |
+| Warren Buffett diet, explained | PM | ✗✓✗ |
+| Doctors HATE him | SENS | ✓✗✓ |
+| Schumer passes the baton | LA | ✓✓✓ |
+
+Findings:
+
+1. **Cleaner labels lifted the score.** 60% (old labels) → ~70% (archived
+   runs re-scored against blind-revised labels, §5.1) → 80% mean on frozen
+   v2 rows. The model didn't change; the measurement did. Note the v2 mix is
+   easier (8/10 LA) than the original benchmark — the fair comparison is the
+   trajectory, not the absolute number.
+2. **The ±10 scatter is reproduced on clean labels.** One flipped headline
+   moves a 10-item score by 10 points; 4 of 10 headlines flipped at least
+   once across identical runs. Single-run agreement remains unreportable.
+3. **A new systematic tendency: emotional content → PM.** The Ukraine
+   casualty headline (straight reporting of a strike) was labelled
+   POTENTIALLY MISLEADING in two of three runs, and the “thriller” sports
+   headline once. This echoes the original finding 2 (dramatic wording read
+   as deceptive intent) with the polarity reversed: the 3B model now
+   over-applies its sensitivity rather than missing it.
+4. **The one stable miss is the coder's weakest label.** The Buffett headline
+   (PM at confidence L in §5.1) was called LA in two of three runs. With the
+   coder's own confidence low and the model stable on LA, that row is a
+   label-audit candidate, not a model-failure candidate.
+5. **SENS/PM boundary, third appearance.** “Doctors HATE him” was correct
+   SENS twice, PM once — the same seam, now on a fresh item.

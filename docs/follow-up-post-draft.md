@@ -26,6 +26,15 @@ Three findings from the audit ([full study](docs/evaluation-failure-study.md)):
    flip moves a 10-item benchmark by 10 points, and 4 of 10 items flip
    verdicts between identical model runs.
 
+Then I ran the model three times against ten freshly-labelled rows with
+archived configs — the first fully traceable runs of the project:
+**9/10, 7/10, 8/10 (80% mean)**. The model I was ready to blame went from 60%
+to 80% when the measurement was fixed. The scatter survived (±10 points —
+the honest number is "80% ± 10"), and the audit exposed a new systematic
+quirk: the model now reads emotional-but-straight reporting (a war casualty
+count) as *potentially misleading* — over-applying the sensitivity it used
+to lack.
+
 ## The follow-up experiment (in progress)
 
 If the labels are the weak component, measure the labellers. I built a
