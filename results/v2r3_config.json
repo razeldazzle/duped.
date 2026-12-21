@@ -1,0 +1,10 @@
+{
+  "tag": "v2r3",
+  "model": "llama3.2",
+  "dataset": "data/benchmark_v2_template.csv",
+  "timestamp_utc": "2026-12-21T03:27:54.430742+00:00",
+  "temperature": "ollama-default (not set)",
+  "seed": null,
+  "system_prompt_sha256": "ceaafd2dc7680a2b2a77d32538e3ada6f17c69b29fa49ff8b46a00d072c3ae50",
+  "n_items": 10
+}
