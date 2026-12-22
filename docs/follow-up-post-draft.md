@@ -1,7 +1,6 @@
-# Duped. follow-up post — DRAFT (publish by ~Jan 10)
+# Duped. follow-up post — ready to publish
 
-> Status: skeleton with the December results filled in; the annotation-study
-> numbers get added when both raters finish (see `annotation-study-protocol.md`).
+> Status: December results + two-rater study results complete.
 
 ## What I measured when I stopped trusting my own benchmark
 
@@ -52,8 +51,42 @@ the model's weakest distinction?
 
 ## Results
 
-*Added after both raters finish (target: Jan 7). Overall κ, per-category κ,
-forcing vs plain comparison, and the cue bank.*
+Two raters labelled the same 20 headlines independently — never discussing,
+never seeing each other's answers.
+
+**Humans agree at κ = 0.24 (raw 70%).** Corrected for chance, that's poor —
+the second independent measurement showing the labels, not just the model,
+are the weak component of this project.
+
+**By category, the pattern is decisive:** plain factual headlines (LIKELY
+ACCURATE) reach κ = 0.42, while the two intent categories — SENSATIONALISED
+and POTENTIALLY MISLEADING — sit at **κ = 0.00: chance-level agreement**.
+Two careful readers cannot reliably separate "trying to grab your attention"
+from "trying to steer your belief" from a headline alone. The model's
+weakest boundary is a *human* boundary.
+
+**The cognitive forcing condition worked.** On half the items, raters had to
+name the framing cue they noticed *before* the label buttons appeared:
+
+| | plain | forcing |
+|---|---|---|
+| raw agreement | 60% | 80% |
+| Cohen's κ | −0.08 | **0.52** |
+
+Without articulation, raters agreed *below chance*. Naming a mechanism first
+— a free, ten-second intervention — produced moderate agreement. (Caveats:
+ten items per condition and different item sets per condition, so this is
+promising, not proven; benchmark v2 will test it with a within-item design.)
+
+The cue bank tells its own story: every single cue was a *word choice* —
+"no end in sight", "hate", "team up", "revolutionary" — and not one was an
+omission. Even when forced to articulate the mechanism, readers reach for
+the words, not the missing context. That's why context-dependent labels keep
+failing for humans and models alike: the evidence isn't in the headline.
+
+And on two headlines, the raters agreed *with each other* against my original
+labels — reproducing exactly the revisions from my blind re-test. The ground
+truth, it turns out, was the most revised artifact in the project.
 
 ## What changes for Duped.
 
@@ -61,8 +94,12 @@ forcing vs plain comparison, and the cue bank.*
   context-dependent item; a headline-only PM label is unmeasurable as built.
 - Every eval run archives its config (`results/<tag>_config.json`) — the
   unarchived 70% figure that started this audit can't happen again.
-- If the forcing condition works, it becomes part of the labelling protocol,
-  not just a study.
+- The forcing condition becomes part of the labelling protocol, not just a
+  study: naming the framing cue first is now step zero for every benchmark
+  row, and benchmark v2 gets a second-coder κ per category as a permanent
+  reliability check.
+- The SENS/PM boundary goes on the taxonomy-revision list: two humans at
+  κ = 0.00 means the categories, not the raters, need work.
 
 *Duped. runs entirely locally: Python · Streamlit · Ollama (Llama 3.2 3B).
 Nothing you type leaves the machine — including, now, the annotation study.*

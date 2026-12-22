@@ -1,8 +1,9 @@
 # Why Duped. disagrees with me: a short study of evaluation failure
 
-**Status: miss-coding complete; blind re-label complete (results in §5.1,
-Dec 2026); first clean v2 measurement done (§8): 80% ± 10 over three traceable
-runs; benchmark expansion plan in §7, 10/40+ rows labelled.**
+**Status: miss-coding complete; blind re-label complete (§5.1); first clean
+v2 measurement done (§8): 80% ± 10 over three traceable runs; two-rater
+annotation study complete (§9): κ=0.24 overall, cognitive forcing κ −0.08 →
+0.52; benchmark expansion plan in §7, 10/40+ rows labelled.**
 
 > **Read this as a pilot.** Ten benchmark items and 13 miss-events are enough
 > to *generate* hypotheses about why Duped. fails, not to *confirm* them.
@@ -274,3 +275,62 @@ Findings:
    label-audit candidate, not a model-failure candidate.
 5. **SENS/PM boundary, third appearance.** “Doctors HATE him” was correct
    SENS twice, PM once — the same seam, now on a fresh item.
+
+## 9. Two-rater annotation study (December 2026)
+
+Two independent raters labelled all 20 frozen-label headlines
+(`data/annotation_responses.csv`; raters `razel` and `AdamS`, separate
+sessions, no discussion). Conditions were assigned per item and shared by
+both raters: 10 `plain`, 10 `forcing` (name the framing cue before the label
+buttons appear).
+
+| Measure | plain | forcing | overall |
+|---|---|---|---|
+| n (double-labelled) | 10 | 10 | 20 |
+| Raw agreement | 60% | 80% | 70% |
+| Cohen's κ | −0.08 | **0.52** | 0.24 |
+
+Per framing category (one-vs-rest, by frozen label): LIKELY ACCURATE n=14,
+raw 86%, κ=0.42; SENSATIONALISED n=2, raw 50%, κ=0.00; POTENTIALLY
+MISLEADING n=4, raw 75%, κ=0.00.
+
+Findings:
+
+1. **Inter-rater reliability is poor (κ=0.24, raw 70%).** This is the second
+   independent measurement of label fragility, after the 50% intra-rater
+   result in §5.1. The benchmark's ground truth — not only the model — sets
+   a ceiling on every agreement score this project can report.
+2. **The SENS/PM seam is a human problem too.** Both intent categories sit
+   at κ=0.00 (chance-level agreement), while LIKELY ACCURATE reaches 0.42.
+   The taxonomy, not rater carelessness, is the weak component: “attention”
+   vs “steering” is not a distinction two careful readers reliably make
+   from a headline alone.
+3. **Cognitive forcing moved κ from −0.08 to 0.52** (raw 60% → 80%). On
+   plain items the two raters agreed *below chance*; naming a framing cue
+   first produced moderate agreement. Caveats: n=10 per condition, the CI
+   is wide, and the two conditions use different item sets, so an
+   item-difficulty confound cannot be excluded. Treated as preliminary —
+   benchmark v2 labelling will use a within-item design — but the direction
+   is strong and mechanistically plausible.
+4. **The mechanism is articulation, not cue agreement.** Both raters named a
+   cue on all 10 forcing items, but shared cue *words* on only 4 of 10 —
+   and consistency improved anyway. What matters is being forced to
+   verbalize a mechanism before judging.
+5. **Cues are lexical, never contextual.** Every cue named is a word-choice
+   cue (“no end in sight”, “hate”, “team up”, “revolutionary”, “rare”);
+   zero omission/selection cues. Consistent with §2: the cues that matter
+   for context-dependent labels are not in the headline.
+6. **Item level: 6/20 disagreements.** Two of them (the ‘Ring’ actor and
+   Nigerian girls headlines) are the raters *agreeing with each other*
+   against the frozen labels — reproducing razel's blind revision from
+   §5.1; those `benchmark.csv` rows are stale and benchmark v2 supersedes
+   them. One item (the bear) had both raters wrong in different directions
+   — the SENS/PM seam again. razel's intra-rater check between the blind
+   packet and this session: 19/20 stable (only “Hackpocalypse” moved
+   LA→SENS), showing the December labels are stable over short intervals —
+   the drift is between the original coding and December, not ongoing.
+7. **What the model's 80% (§8) means under this measurement:** it was scored
+   against labels two humans agree on at κ=0.24. A model can legitimately
+   “miss” an item whose label is a coin flip between careful readers. The
+   next honest step is scoring against the raters' consensus rather than
+   the frozen labels — deferred to benchmark v2.
