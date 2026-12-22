@@ -103,7 +103,7 @@ def agreement_stats(responses, frozen):
                 continue
             truth = frozen.get(h)
             if truth:
-                cat_pairs.setdefault(truth, []).append(
+                per.setdefault(truth, []).append(
                     (labels[a] == truth, labels[b] == truth))
         out["per_category"] = {
             cat: {
