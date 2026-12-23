@@ -334,3 +334,17 @@ Findings:
    “miss” an item whose label is a coin flip between careful readers. The
    next honest step is scoring against the raters' consensus rather than
    the frozen labels — deferred to benchmark v2.
+
+### 9.1 Per-rater agreement with the frozen labels
+
+| Rater | Agreement with frozen | Low-confidence usage |
+|---|---|---|
+| razel (coder of the frozen labels) | 14/20 = 70% | 8/20 rows marked L |
+| AdamS (fresh reader) | 12/20 = 60% | 0/20 rows marked L |
+
+The fresh reader agreed *less* with the frozen labels than their author —
+while flagging zero low-confidence rows. A first-time reader found the
+labels no less slippery than the person who wrote them, without knowing
+which items to doubt. The 60% vs 70% difference is not a rater-quality gap;
+it is the κ=0.24 observed from each end. (On forcing rows only: razel 7/10,
+AdamS 6/10.)

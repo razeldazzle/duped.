@@ -52,11 +52,17 @@ the model's weakest distinction?
 ## Results
 
 Two raters labelled the same 20 headlines independently — never discussing,
-never seeing each other's answers.
+never seeing each other's answers. One was me; the other (AdamS — thank you)
+had never seen the project, the taxonomy debates, or the model's answers.
 
 **Humans agree at κ = 0.24 (raw 70%).** Corrected for chance, that's poor —
 the second independent measurement showing the labels, not just the model,
 are the weak component of this project.
+
+The per-rater view makes it vivid: I agreed with my own frozen labels on
+14/20; the fresh reader, on 12/20 — while flagging *zero* low-confidence
+rows. A first-time reader found the labels no less slippery than the person
+who invented them, without even knowing which items to doubt.
 
 **By category, the pattern is decisive:** plain factual headlines (LIKELY
 ACCURATE) reach κ = 0.42, while the two intent categories — SENSATIONALISED
