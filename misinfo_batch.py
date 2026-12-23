@@ -4,7 +4,7 @@ import trafilatura
 
 MODEL = "llama3.2"
 INPUT_FILE = "sample.csv"
-OUTPUT_FILE = "sample.csv"
+OUTPUT_FILE = "batch_output.csv"  # must differ from INPUT_FILE (the old self-clobber bug, see docs/evaluation-failure-study.md §4)
 
 SYSTEM_PROMPT = (
     "You are an AI-powered headline analysis assistant. Your purpose is to help everyday readers "

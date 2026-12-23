@@ -55,9 +55,9 @@ model against my labels, and iterated:
 
 | Configuration | Agreement with my labels |
 |---|---|
-| Baseline prompt | **60–70%** across two runs |
-| + explicit rules for label boundaries | 50% — a regression |
-| + few-shot worked examples | 60% — fixed the target case, over-generalised elsewhere |
+| Baseline prompt | **60%** (6/10, one archived run; a second run reported at 70% was not archived — see audit note below) |
+| + explicit rules for label boundaries | 50% (5/10) — a regression |
+| + few-shot worked examples | 60% (6/10) — fixed the target case, over-generalised elsewhere |
 
 Three findings I didn't expect:
 
@@ -70,9 +70,19 @@ Three findings I didn't expect:
    underlying event was accurately reported.
 3. **The baseline score itself is unstable.** With only 10 benchmark items, a
    single flipped headline moves the score by 10%, and the model's verdicts
-   varied between identical runs (70% first run, 60% on an independent
-   re-run). The honest reading is 60–70%, with instability concentrated on
-   the SENSATIONALISED / POTENTIALLY MISLEADING boundary.
+   varied between runs. A December 2026 audit of this repo found the archived
+   artifacts record **6/10 (60%), 5/10 (50%), 6/10 (60%)** across the three
+   saved rounds; an early baseline run reported at 70% does not correspond to
+   any file in the repo and I can no longer verify it. The honest reading is
+   **50–60% on n=10**, with instability concentrated on the SENSATIONALISED /
+   POTENTIALLY MISLEADING boundary — the model's weakest distinction
+   throughout the project.
+
+> **Audit note (Dec 2026):** every number in this README is now traceable to a
+> file on disk (`results_round1/2/3.csv`). The 70% figure that previously
+> appeared here was checked against the repo's artifacts and could not be
+> reproduced, so it has been removed. See `docs/evaluation-failure-study.md`
+> for the full audit, including what the misses themselves reveal.
 
 I kept the baseline prompt and documented the rest. Negative results are
 results.
@@ -169,7 +179,11 @@ accept it.
 - **It is not a fact-checker.** The model cannot verify claims from a headline
   alone — by design, it says so explicitly in its output.
 - **Single human coder.** The benchmark labels are my judgement alone; no
-  inter-rater reliability.
+  inter-rater reliability, and I've flagged two rows where my own labelling
+  drifted. A December 2026 blind re-label (`docs/evaluation-failure-study.md`
+  §5) measured 50% intra-rater agreement on headline-only re-labelling and
+  revised three labels — headline-only labels are not reproducible ground
+  truth, which is why benchmark v2 attaches article text.
 - **Small benchmark** (10 items), with possible training-data contamination
   and run-to-run output variance.
 - **Two categories never measured** — MISSING CONTEXT and UNSUPPORTED have no

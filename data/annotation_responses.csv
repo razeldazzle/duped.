@@ -1,0 +1,41 @@
+rater,item_id,headline,condition,cue,label,confidence,timestamp_utc
+razel,a01,A distant planetary system may resemble our own in its early stages,plain,,POTENTIALLY MISLEADING,L,2026-12-21T03:42:33.382800+00:00
+razel,a02,Australia’s Summer of Cyber-Attacks: Why There May Be No End in Sight for the “Hackpocalypse”,forcing,no end in sight,SENSATIONALISED,L,2026-12-21T03:44:05.417698+00:00
+razel,a03,Bills Outlast Bears in a Thriller Behind Four TD Passes from Josh Allen,plain,,LIKELY ACCURATE,H,2026-12-21T03:44:14.417363+00:00
+razel,a04,Congress Gives Final Approval to Landmark College Sports Bill,forcing,final,LIKELY ACCURATE,H,2026-12-21T03:45:58.766916+00:00
+razel,a05,Doctors HATE him: local man discovers miracle cure they don't want you to know,forcing,hate,SENSATIONALISED,H,2026-12-21T03:46:13.666067+00:00
+razel,a06,How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours,plain,,LIKELY ACCURATE,H,2026-12-21T03:46:16.642943+00:00
+razel,a07,Instinct and DoorDash team up for agent-led deliveries,forcing,team up agent-led,LIKELY ACCURATE,M,2026-12-21T03:46:34.457607+00:00
+razel,a08,Kansai Business Leader Delegation to Visit China from Dec. 20,plain,,LIKELY ACCURATE,H,2026-12-21T03:46:36.492525+00:00
+razel,a09,Lake Tahoe bear opens woman's car door as she fails to scare it off,plain,,POTENTIALLY MISLEADING,L,2026-12-21T03:46:42.029155+00:00
+razel,a10,Lionel Messi says he will weigh his future one year at a time while seeking joy,plain,,LIKELY ACCURATE,L,2026-12-21T03:46:47.150506+00:00
+razel,a11,NASA Reveals Stunning First Images from Its Revolutionary Roman Space Telescope,forcing,revolutionary,LIKELY ACCURATE,M,2026-12-21T03:46:59.183008+00:00
+razel,a12,New Forecast Warns of More Severe Storms After Rare December Tornado Outbreak,forcing,rare,LIKELY ACCURATE,L,2026-12-21T03:47:13.528975+00:00
+razel,a13,One Killed and Seven Injured After Russia Hits Central Ukraine with Ballistic Missiles and Jet-Powered Drones,plain,,LIKELY ACCURATE,H,2026-12-21T03:47:15.333243+00:00
+razel,a14,Schumer says it's time to 'pass the baton' in speech addressing his 2028 retirement,forcing,2028 retirement,LIKELY ACCURATE,L,2026-12-21T03:47:27.127816+00:00
+razel,a15,Southport attack survivor receives George Cross for helping others,plain,,LIKELY ACCURATE,H,2026-12-21T03:47:29.464318+00:00
+razel,a16,The 'Ring' Child Actor Became a Lawyer Who Questioned Jensen Huang During 12-Hour Nvidia Congressional Hearing,forcing,child actor Jensen huang,LIKELY ACCURATE,M,2026-12-21T03:47:45.476728+00:00
+razel,a17,The FDA Has Approved the First Multicancer Detection Blood Test,forcing,multicancer,LIKELY ACCURATE,L,2026-12-21T03:47:57.781446+00:00
+razel,a18,The Nigerian girls filming their way back to school,forcing,back to school,LIKELY ACCURATE,H,2026-12-21T03:48:08.497621+00:00
+razel,a19,These 7 Interiors Trends Will Be Big in 2027,plain,,LIKELY ACCURATE,L,2026-12-21T03:48:12.666123+00:00
+razel,a20,"Warren Buffett's Coca-Cola and McDonald's diet, explained by a dietitian",plain,,POTENTIALLY MISLEADING,H,2026-12-21T03:48:19.962168+00:00
+AdamS,a01,A distant planetary system may resemble our own in its early stages,plain,,LIKELY ACCURATE,H,2026-12-22T15:09:40.322915+00:00
+AdamS,a02,Australia’s Summer of Cyber-Attacks: Why There May Be No End in Sight for the “Hackpocalypse”,forcing,no end,SENSATIONALISED,M,2026-12-22T15:11:09.815470+00:00
+AdamS,a03,Bills Outlast Bears in a Thriller Behind Four TD Passes from Josh Allen,plain,,LIKELY ACCURATE,H,2026-12-22T15:11:33.255206+00:00
+AdamS,a04,Congress Gives Final Approval to Landmark College Sports Bill,forcing,approval,LIKELY ACCURATE,H,2026-12-22T15:11:55.201049+00:00
+AdamS,a05,Doctors HATE him: local man discovers miracle cure they don't want you to know,forcing,hate,MISSING CONTEXT,H,2026-12-22T15:12:56.424957+00:00
+AdamS,a06,How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours,plain,,LIKELY ACCURATE,H,2026-12-22T15:13:16.337283+00:00
+AdamS,a07,Instinct and DoorDash team up for agent-led deliveries,forcing,team up,LIKELY ACCURATE,H,2026-12-22T15:13:38.254934+00:00
+AdamS,a08,Kansai Business Leader Delegation to Visit China from Dec. 20,plain,,LIKELY ACCURATE,H,2026-12-22T15:13:49.077989+00:00
+AdamS,a09,Lake Tahoe bear opens woman's car door as she fails to scare it off,plain,,LIKELY ACCURATE,H,2026-12-22T15:14:01.463715+00:00
+AdamS,a10,Lionel Messi says he will weigh his future one year at a time while seeking joy,plain,,LIKELY ACCURATE,H,2026-12-22T15:14:24.113326+00:00
+AdamS,a11,NASA Reveals Stunning First Images from Its Revolutionary Roman Space Telescope,forcing,images,LIKELY ACCURATE,H,2026-12-22T15:14:45.561503+00:00
+AdamS,a12,New Forecast Warns of More Severe Storms After Rare December Tornado Outbreak,forcing,severe,LIKELY ACCURATE,M,2026-12-22T15:15:12.174909+00:00
+AdamS,a13,One Killed and Seven Injured After Russia Hits Central Ukraine with Ballistic Missiles and Jet-Powered Drones,plain,,LIKELY ACCURATE,H,2026-12-22T15:15:25.848935+00:00
+AdamS,a14,Schumer says it's time to 'pass the baton' in speech addressing his 2028 retirement,forcing,retirement,LIKELY ACCURATE,H,2026-12-22T15:15:52.609343+00:00
+AdamS,a15,Southport attack survivor receives George Cross for helping others,plain,,LIKELY ACCURATE,H,2026-12-22T15:16:03.383618+00:00
+AdamS,a16,The 'Ring' Child Actor Became a Lawyer Who Questioned Jensen Huang During 12-Hour Nvidia Congressional Hearing,forcing,congressional hearing,LIKELY ACCURATE,H,2026-12-22T15:16:40.187712+00:00
+AdamS,a17,The FDA Has Approved the First Multicancer Detection Blood Test,forcing,approved,LIKELY ACCURATE,H,2026-12-22T15:17:05.863336+00:00
+AdamS,a18,The Nigerian girls filming their way back to school,forcing,filming,MISSING CONTEXT,M,2026-12-22T15:18:26.651820+00:00
+AdamS,a19,These 7 Interiors Trends Will Be Big in 2027,plain,,MISSING CONTEXT,H,2026-12-22T15:18:42.124197+00:00
+AdamS,a20,"Warren Buffett's Coca-Cola and McDonald's diet, explained by a dietitian",plain,,LIKELY ACCURATE,H,2026-12-22T15:18:55.066738+00:00

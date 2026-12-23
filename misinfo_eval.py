@@ -1,10 +1,15 @@
+import argparse
 import csv
+import hashlib
+import json
 import ollama
 import trafilatura
+from datetime import datetime, timezone
+from pathlib import Path
 
 MODEL = "llama3.2"
 BENCHMARK_FILE = "benchmark.csv"
-RESULTS_FILE = "eval_results.csv"
+RESULTS_DIR = Path("results")
 
 LABELS = ["LIKELY ACCURATE", "POTENTIALLY MISLEADING", "SENSATIONALISED",
           "MISSING CONTEXT", "UNSUPPORTED"]
@@ -58,9 +63,33 @@ def extract_verdict(text):
     return "UNKNOWN"
 
 def main():
-    with open(BENCHMARK_FILE, newline="", encoding="utf-8") as f:
+    ap = argparse.ArgumentParser(description="Evaluate headline labelling against a benchmark dataset")
+    ap.add_argument("--dataset", default=BENCHMARK_FILE, help="CSV with columns: headline, true_label, url (optional)")
+    ap.add_argument("--tag", default="round", help="Run tag; outputs go to results/<tag>_*.csv/json")
+    args = ap.parse_args()
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_FILE = RESULTS_DIR / f"{args.tag}_results.csv"
+    CONFIG_FILE = RESULTS_DIR / f"{args.tag}_config.json"
+
+    with open(args.dataset, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    print(f"Loaded {len(rows)} benchmark headlines")
+    print(f"Loaded {len(rows)} benchmark headlines from {args.dataset}")
+
+    # archive run config so every result is traceable to what produced it
+    config = {
+        "tag": args.tag,
+        "model": MODEL,
+        "dataset": args.dataset,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "temperature": "ollama-default (not set)",
+        "seed": None,
+        "system_prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
+        "n_items": len(rows),
+    }
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=2)
+    print(f"Run config archived to {CONFIG_FILE}")
 
     confusion = {t: {p: 0 for p in LABELS + ["UNKNOWN"]} for t in LABELS}
 
@@ -121,6 +150,7 @@ def main():
             print(f"  {t:24} {confusion[t][t]}/{n} = {confusion[t][t]/n:.0%}")
 
     print(f"\nDetailed per-item results saved to {RESULTS_FILE}")
+    print(f"Run config: {CONFIG_FILE}")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,21 @@
+item_id,headline,label_you_choose,confidence_H_M_L,original_label,match,source_file
+B01,The FDA Has Approved the First Multicancer Detection Blood Test,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B02,Southport attack survivor receives George Cross for helping others,LIKELY ACCURATE,H,POTENTIALLY MISLEADING,False,benchmark.csv
+B03,Australia’s Summer of Cyber-Attacks: Why There May Be No End in Sight for the “Hackpocalypse”,LIKELY ACCURATE,L,,,fresh_2026-12-20
+B04,How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours,LIKELY ACCURATE,H,LIKELY ACCURATE,True,benchmark.csv
+B05,New Forecast Warns of More Severe Storms After Rare December Tornado Outbreak,LIKELY ACCURATE,H,LIKELY ACCURATE,True,benchmark.csv
+B06,Congress Gives Final Approval to Landmark College Sports Bill,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B07,NASA Reveals Stunning First Images from Its Revolutionary Roman Space Telescope,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B08,Kansai Business Leader Delegation to Visit China from Dec. 20,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B09,Lionel Messi says he will weigh his future one year at a time while seeking joy,LIKELY ACCURATE,L,LIKELY ACCURATE,True,benchmark.csv
+B10,"Warren Buffett's Coca-Cola and McDonald's diet, explained by a dietitian",POTENTIALLY MISLEADING,L,,,sample.csv
+B11,One Killed and Seven Injured After Russia Hits Central Ukraine with Ballistic Missiles and Jet-Powered Drones,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B12,Schumer says it's time to 'pass the baton' in speech addressing his 2028 retirement,LIKELY ACCURATE,L,,,sample.csv
+B13,A distant planetary system may resemble our own in its early stages,POTENTIALLY MISLEADING,L,LIKELY ACCURATE,False,benchmark.csv
+B14,Doctors HATE him: local man discovers miracle cure they don't want you to know,SENSATIONALISED,H,,,sample.csv
+B15,The 'Ring' Child Actor Became a Lawyer Who Questioned Jensen Huang During 12-Hour Nvidia Congressional Hearing,LIKELY ACCURATE,H,POTENTIALLY MISLEADING,False,benchmark.csv
+B16,Bills Outlast Bears in a Thriller Behind Four TD Passes from Josh Allen,LIKELY ACCURATE,H,,,fresh_2026-12-20
+B17,Lake Tahoe bear opens woman's car door as she fails to scare it off,POTENTIALLY MISLEADING,L,SENSATIONALISED,False,benchmark.csv
+B18,The Nigerian girls filming their way back to school,LIKELY ACCURATE,H,POTENTIALLY MISLEADING,False,benchmark.csv
+B19,Instinct and DoorDash team up for agent-led deliveries,LIKELY ACCURATE,H,LIKELY ACCURATE,True,benchmark.csv
+B20,These 7 Interiors Trends Will Be Big in 2027,LIKELY ACCURATE,L,LIKELY ACCURATE,True,benchmark.csv
