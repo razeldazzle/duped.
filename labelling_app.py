@@ -34,7 +34,7 @@ def load_items():
 
 
 def output_file(rater):
-    safe = re.sub(r"[^A-Za-z0-9_-]", "", rater.strip()) or "razel"
+    safe = re.sub(r"[^A-Za-z0-9_-]", "", rater.strip()) or "rater_1"
     return Path(f"data/frozen_labels_{safe.lower()}.csv")
 
 
@@ -63,7 +63,7 @@ st.caption("Headline only. Read it the way you'd read it scrolling your feed, "
            "then label the writer's aim. No article, no cues, no rush.")
 
 rater = st.sidebar.text_input("Your rater ID", value="",
-                              placeholder="e.g. razel or AdamS")
+                              placeholder="e.g. rater_1 or rater_2")
 if not rater.strip():
     st.info("← Enter your rater ID in the sidebar to begin.")
     st.stop()

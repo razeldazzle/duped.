@@ -52,7 +52,7 @@ the model's weakest distinction?
 ## Results
 
 Two raters labelled the same 20 headlines independently — never discussing,
-never seeing each other's answers. One was me; the other (AdamS — thank you)
+never seeing each other's answers. One was me; the other (rater_2 — thank you)
 had never seen the project, the taxonomy debates, or the model's answers.
 
 **Humans agree at κ = 0.24 (raw 70%).** Corrected for chance, that's poor —

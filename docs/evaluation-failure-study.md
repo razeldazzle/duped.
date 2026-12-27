@@ -279,7 +279,7 @@ Findings:
 ## 9. Two-rater annotation study (December 2026)
 
 Two independent raters labelled all 20 frozen-label headlines
-(`data/annotation_responses.csv`; raters `razel` and `AdamS`, separate
+(`data/annotation_responses.csv`; raters `rater_1` and `rater_2`, separate
 sessions, no discussion). Conditions were assigned per item and shared by
 both raters: 10 `plain`, 10 `forcing` (name the framing cue before the label
 buttons appear).
@@ -322,10 +322,10 @@ Findings:
    for context-dependent labels are not in the headline.
 6. **Item level: 6/20 disagreements.** Two of them (the ‘Ring’ actor and
    Nigerian girls headlines) are the raters *agreeing with each other*
-   against the frozen labels — reproducing razel's blind revision from
+   against the frozen labels — reproducing rater_1's blind revision from
    §5.1; those `benchmark.csv` rows are stale and benchmark v2 supersedes
    them. One item (the bear) had both raters wrong in different directions
-   — the SENS/PM seam again. razel's intra-rater check between the blind
+   — the SENS/PM seam again. rater_1's intra-rater check between the blind
    packet and this session: 19/20 stable (only “Hackpocalypse” moved
    LA→SENS), showing the December labels are stable over short intervals —
    the drift is between the original coding and December, not ongoing.
@@ -339,12 +339,12 @@ Findings:
 
 | Rater | Agreement with frozen | Low-confidence usage |
 |---|---|---|
-| razel (coder of the frozen labels) | 14/20 = 70% | 8/20 rows marked L |
-| AdamS (fresh reader) | 12/20 = 60% | 0/20 rows marked L |
+| rater_1 (coder of the frozen labels) | 14/20 = 70% | 8/20 rows marked L |
+| rater_2 (fresh reader) | 12/20 = 60% | 0/20 rows marked L |
 
 The fresh reader agreed *less* with the frozen labels than their author —
 while flagging zero low-confidence rows. A first-time reader found the
 labels no less slippery than the person who wrote them, without knowing
 which items to doubt. The 60% vs 70% difference is not a rater-quality gap;
-it is the κ=0.24 observed from each end. (On forcing rows only: razel 7/10,
-AdamS 6/10.)
+it is the κ=0.24 observed from each end. (On forcing rows only: rater_1 7/10,
+rater_2 6/10.)
