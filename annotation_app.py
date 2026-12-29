@@ -18,7 +18,8 @@ LABELS = ["LIKELY ACCURATE", "POTENTIALLY MISLEADING", "SENSATIONALISED",
           "MISSING CONTEXT", "UNSUPPORTED"]
 ITEMS_FILE = Path("data/annotation_items.csv")
 RESPONSES_FILE = Path("data/annotation_responses.csv")
-FROZEN_FILES = ["data/benchmark_v2_template.csv", "benchmark.csv"]
+FROZEN_FILES = ["data/benchmark_v2_template.csv", "benchmark.csv",
+                "data/frozen_labels_rater1.csv"]  # rater_1 = frozen key (60-item set)
 
 
 def load_items():
