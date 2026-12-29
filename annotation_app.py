@@ -35,7 +35,7 @@ def load_frozen():
         with open(path, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 h = (r.get("headline") or "").strip()
-                lab = (r.get("true_label") or "").strip().upper()
+                lab = (r.get("true_label") or r.get("label") or "").strip().upper()
                 if h and lab:
                     frozen[h] = lab
     return frozen
