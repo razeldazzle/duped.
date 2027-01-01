@@ -1,10 +1,11 @@
+import argparse
 import csv
 import ollama
 import trafilatura
 
 MODEL = "llama3.2"
-INPUT_FILE = "sample.csv"
-OUTPUT_FILE = "batch_output.csv"  # must differ from INPUT_FILE (the old self-clobber bug, see docs/evaluation-failure-study.md §4)
+DEFAULT_INPUT = "sample.csv"
+DEFAULT_OUTPUT = "batch_output.csv"  # must differ from --input (the old self-clobber bug, see docs/evaluation-failure-study.md §4)
 
 SYSTEM_PROMPT = (
     "You are an AI-powered headline analysis assistant. Your purpose is to help everyday readers "
@@ -71,12 +72,23 @@ def parse_analysis(text):
     return result
 
 def main():
-    with open(INPUT_FILE, newline="", encoding="utf-8") as f:
+    ap = argparse.ArgumentParser(description="Batch-classify headlines with the local model")
+    ap.add_argument("--input", default=DEFAULT_INPUT, help="input CSV (needs a headline column)")
+    ap.add_argument("--output", default=DEFAULT_OUTPUT, help="output CSV (must differ from input)")
+    ap.add_argument("--article", action="store_true",
+                    help="fetch article text via URL column (default: headline-only, matching the human annotation protocol)")
+    args = ap.parse_args()
+
+    if args.input == args.output:
+        raise SystemExit("ERROR: --input and --output must differ (self-clobber bug, see docs §4)")
+
+    with open(args.input, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    print(f"Loaded {len(rows)} headlines from {INPUT_FILE}")
+    print(f"Loaded {len(rows)} headlines from {args.input}")
+    print(f"Mode: {'headline + article text' if args.article else 'headline-only (human protocol)'}")
 
-    with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
+    with open(args.output, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(
             ["headline", "url", "verdict", "reason",
@@ -85,7 +97,7 @@ def main():
 
         for i, row in enumerate(rows, start=1):
             headline = (row.get("headline") or "").strip()
-            url = (row.get("url") or "").strip()
+            url = (row.get("url") or "").strip() if args.article else ""
             if not headline:
                 continue
 
@@ -105,7 +117,7 @@ def main():
             ])
             f.flush()
 
-    print(f"\nDone! Results saved to {OUTPUT_FILE}")
+    print(f"\nDone! Results saved to {args.output}")
 
 if __name__ == "__main__":
     main()
